@@ -28,8 +28,8 @@ Legend: ✅ done and verified · 🟡 done, waiting on you · ⏳ prepared, not 
 | Repo descriptions and topics | — | 🟡 Still "placeholder" | You do this (pack G2). Settings writes are blocked here. |
 | GitHub account profile | https://github.com/settings/profile | ⏳ | G3 |
 | ORCID record | https://orcid.org/0009-0005-4143-2816 | ✅ Public, verified through the ORCID public API (2026-11-24) | Fixes needed: name is lowercase ("samin salehi"), the bio reads "**MP**-certified" (missing the P), and there are no links or keywords. See pack O1. |
-| GitHub release v1.0.0 | — | 🟡 Blocked here | Release creation isn't permitted for this session type. You do it (pack Z1). |
-| Zenodo DOI | — | ⏳ Waiting for the release | Zenodo API search on 2026-11-24 found 0 records. |
+| GitHub release v1.0.0 | https://github.com/saminsalehi/project-management-resources/releases/tag/v1.0.0 | ✅ Published by you 05:13 UTC | |
+| Zenodo DOI | https://doi.org/10.5281/zenodo.24490626 | ✅ Record live (https://zenodo.org/records/24490627, HTTP 200). 🟡 doi.org not resolving yet | Author, ORCID, CC BY 4.0, Lesson type all correct. DOI added to README, CITATION.cff, AUTHOR, profile README. |
 | ProjectManagement.com / Medium | — | ⏳ | P1 / M1 |
 
 ### 2. Content actually published (publicly visible)

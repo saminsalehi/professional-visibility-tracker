@@ -14,8 +14,10 @@ The content pipeline (see CLAUDE.md) treats any video ID not listed here as unpr
 ## Releases and DOIs
 | Version | Date | Contents | Version DOI | Concept DOI | ORCID work |
 |---------|------|----------|-------------|-------------|------------|
-| v1.0.0 | 2026-11-24 | Guides 01–04, 4 checklists, 8 templates, glossary | pending (not found on Zenodo as of 05:27 UTC) | pending | pending |
+| v1.0.0 | 2026-11-24 | Guides 01–04, 4 checklists, 8 templates, glossary | [10.5281/zenodo.24490627](https://doi.org/10.5281/zenodo.24490627) (record https://zenodo.org/records/24490627, found 05:29 UTC) | [10.5281/zenodo.24490626](https://doi.org/10.5281/zenodo.24490626) | pending: user links via DataCite |
 
 ## Pending actions (user)
-- [ ] Check Zenodo's repo page for the v1.0.0 status (Published / error / not listed)
+- [x] Zenodo v1.0.0 published (DOI found 2026-11-24 05:29 UTC)
+- [ ] Re-check that doi.org resolves both DOIs (returned 404 at 05:3x UTC; DataCite registration lag)
+- [ ] ORCID → Works → Add → Search & link → DataCite → add the Zenodo record
 - [ ] Medium import of guides 01 and 02 (drafts to be prepared on the next pipeline run)
