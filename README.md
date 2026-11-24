@@ -3,7 +3,7 @@
 **Private.** Keep this repository private. It contains research notes, including notes about other people who share the name.
 
 Target identity: **Samin Salehi — PMP-Certified Project Manager | 8 Years of Experience | Toronto, Canada**
-Last updated: 2026-11-23
+Last updated: 2026-11-24
 
 Files:
 - [`action-packs.md`](action-packs.md): exact URLs and copy for each step you need to do
@@ -20,28 +20,28 @@ Legend: ✅ done and verified · 🟡 done, waiting on you · ⏳ prepared, not 
 ### 1. Profiles and content created
 | Item | URL | Status | Notes |
 |------|-----|--------|-------|
-| Resource library repo (4 guides, 4 checklists, 8 templates, glossary, CC BY 4.0, CITATION.cff, .zenodo.json) | https://github.com/saminsalehi/project-management-resources | 🟡 Created and pushed, **private** | This session can only create private repos. **You make it public** (pack G1). |
-| GitHub profile README | https://github.com/saminsalehi/saminsalehi | 🟡 Created and pushed, **private** | GitHub only shows it on github.com/saminsalehi once it's public (G1). |
-| Repo descriptions and topics | — | 🟡 | The GitHub proxy blocks settings writes. The description currently reads "placeholder". **You set it** (G2). |
-| GitHub account profile (name, bio, location, links) | https://github.com/settings/profile | ⏳ | G3 |
-| Zenodo DOI archive of the resource library | — | ⏳ | Z1. Needs the repo to be public and your Zenodo login. |
-| ProjectManagement.com profile | — | ⏳ | P1 |
-| Medium author profile and imported guide | — | ⏳ | M1 |
-| ORCID record | — | ⏳ | O1 (after the Zenodo DOI exists) |
-| Gravatar profile | — | ⏳ | Optional, R1 |
+| Resource library repo | https://github.com/saminsalehi/project-management-resources | ✅ **Public**, verified HTTP 200 (2026-11-24) | ORCID in README, AUTHOR, 8 bylines, CITATION.cff, .zenodo.json. Full CC BY 4.0 legal text in LICENSE. |
+| GitHub profile README | https://github.com/saminsalehi | ✅ Repo public. 🟡 Page render not checkable from here (proxy blocks it) | Has the ORCID badge and link |
+| Repo descriptions and topics | — | 🟡 Still "placeholder" | You do this (pack G2). Settings writes are blocked here. |
+| GitHub account profile | https://github.com/settings/profile | ⏳ | G3 |
+| ORCID record | https://orcid.org/0009-0005-4143-2816 | ✅ Public, verified through the ORCID public API (2026-11-24) | Fixes needed: name is lowercase ("samin salehi"), the bio reads "**MP**-certified" (missing the P), and there are no links or keywords. See pack O1. |
+| GitHub release v1.0.0 | — | 🟡 Blocked here | Release creation isn't permitted for this session type. You do it (pack Z1). |
+| Zenodo DOI | — | ⏳ Waiting for the release | Zenodo API search on 2026-11-24 found 0 records. |
+| ProjectManagement.com / Medium | — | ⏳ | P1 / M1 |
 
 ### 2. Content actually published (publicly visible)
-| URL | Visible to public? | Verified |
-|-----|-------------------|----------|
-| *(none yet: both GitHub repos are private until G1)* | | |
+| URL | Verified |
+|-----|----------|
+| https://github.com/saminsalehi/project-management-resources | 2026-11-24 (HTTP 200, logged out) |
+| https://github.com/saminsalehi/saminsalehi | Repo is public (API). Profile page not checkable from here. |
+| https://orcid.org/0009-0005-4143-2816 | 2026-11-24 (pub.orcid.org API) |
 
 ### 3. Search indexing verified
 | Query | Engine | Result | Date |
 |-------|--------|--------|------|
 | "Samin Salehi" project manager | web search | LinkedIn `saminsalehi-pmp` is #1 | 2026-11-23 |
 | Samin Salehi project manager | YouTube | "PMP Exam Prep" video found | 2026-11-23 |
-| "Project Manager Land" | web search | Not associated with you yet | 2026-11-23 |
-| github.com/saminsalehi | — | Not checkable until public | — |
+| "Samin Salehi" github OR orcid | web search | Not indexed yet (expected, published 1 day ago) | 2026-11-24 |
 
 ### 4. Not possible from this environment (and why)
 - **Account signups** (Zenodo, ProjectManagement.com, Medium, ORCID and others) need email verification and acceptance of terms, which you keep for yourself. This environment also has no logged-in browser.

@@ -31,23 +31,47 @@ https://github.com/settings/profile
 
 ---
 
-## Z1. Zenodo DOI (10 min) ⭐ creates a permanent, citable record under your name
-Zenodo is run by CERN. Its records get a DOI and are indexed by Google Scholar and OpenAIRE.
-1. Make sure **G1** is done.
-2. https://zenodo.org → **Log in** → **Log in with GitHub**. Review and accept Zenodo's terms (your decision).
-3. https://zenodo.org/account/settings/github/ → switch **ON** for `saminsalehi/project-management-resources`.
-4. Create a release: https://github.com/saminsalehi/project-management-resources/releases/new → tag `v1.0.0` → title `v1.0.0: Project Management Resources` → **Publish release**. (Or tell me once step 3 is done and I'll try to create the release from here.)
-5. Within a few minutes Zenodo shows a record with a DOI. Metadata comes from `.zenodo.json`: author "Salehi, Samin", type "Lesson", CC BY 4.0.
-6. Send me the DOI. I'll add a DOI badge to the README and log it in the tracker.
+## Z1. Zenodo DOI (5 min) ⭐ next step
+The `.zenodo.json` metadata and ORCID are already in the repo.
+1. **Check the switch first:** https://zenodo.org/account/settings/github/. Find `saminsalehi/project-management-resources` and make sure it's **ON**. Connecting your GitHub account isn't enough on its own: each repo has to be switched on, and Zenodo only archives releases made **after** the switch is on.
+2. If the repo isn't listed, click **Sync now**.
+3. Create the release: https://github.com/saminsalehi/project-management-resources/releases/new
+   - **Choose a tag:** type `v1.0.0` → "Create new tag on publish"
+   - **Target:** `main`
+   - **Title:** `v1.0.0: Project Management Resources`
+   - **Description:** paste the release notes below
+   - Click **Publish release**
+4. Tell me when it's done. I'll query Zenodo for the DOI (this session can read zenodo.org now), add the DOI badge and citation to the README, CITATION.cff and your profile README, and confirm the public URL.
 
-## O1. ORCID (10 min, after Z1)
-ORCID is a free, public researcher and author identifier. With a Zenodo DOI you have a real "work" to list.
-1. https://orcid.org/register. Accept the terms yourself, and set visibility to **Everyone**.
-2. **Biography:** use the Short bio below.
-3. **Websites & social links:** LinkedIn, YouTube, GitHub
-4. **Keywords:** `project management, PMP, construction project management, architectural millwork, healthcare projects`
-5. **Works** → Add → **Search & link → DataCite** → find your Zenodo record. You can also connect Zenodo to ORCID in your Zenodo settings.
-6. Leave **Employment** blank unless you choose to add it.
+<details><summary>Release notes to paste</summary>
+
+```
+First official release of Project Management Resources by Samin Salehi, PMP (ORCID 0009-0005-4143-2816).
+
+Practical project management material adapted from the Project Manager Land YouTube channel.
+
+Included:
+- 4 guides: What Is Project Management? · The Five Project Management Basics · Why Projects Fail Before They Start · Risk vs. Issue vs. Change
+- 4 checklists: Project Kickoff · Risk and Change Review · Handover and Closeout · Interior Fit-Out and Millwork Coordination
+- 8 templates: Project Charter · Scope Statement · Change Request · Risk Register · Issue Log · RACI Matrix · Stakeholder Register · Weekly Status Report
+- Glossary of project management terms
+
+Licensed under CC BY 4.0. Written adaptations were drafted with AI assistance and reviewed against the original videos.
+```
+</details>
+
+## O1. ORCID fixes (5 min)
+Your record is public at https://orcid.org/0009-0005-4143-2816. Sign in and fix:
+1. **Names:** change to `Samin` / `Salehi` (it currently shows lowercase "samin salehi")
+2. **Biography:** it currently reads "MP-certified". Replace it with:
+   `PMP-certified Project Manager in Toronto, Canada, with 8 years of experience in commercial construction, architectural millwork, interior fit-outs and healthcare-related projects. Creator of Project Manager Land, a YouTube channel teaching practical project management.`
+3. **Websites & social links:** add `LinkedIn` → https://www.linkedin.com/in/saminsalehi-pmp/ · `Project Manager Land (YouTube)` → https://www.youtube.com/channel/UCYvrKyS3qh8A0xY3yD5rUVA · `GitHub` → https://github.com/saminsalehi
+4. **Keywords:** `project management`, `PMP`, `construction project management`, `architectural millwork`, `healthcare projects`
+5. **Country:** Canada
+6. **After the DOI exists:** go to Works → Add → Search & link → **DataCite**, and authorize it. Your Zenodo record is then added to ORCID (and kept up to date automatically, if you allow that).
+
+## GS1. Google Scholar profile (after the DOI, optional, 5 min)
+https://scholar.google.com/citations → create a profile with your Google account. Affiliation: `Project Manager Land`. Interests: `Project Management, Construction Management, PMP`. Only add the Zenodo record if Scholar finds it. Don't add anything else.
 
 ## P1. ProjectManagement.com (PMI's community) (10 min)
 1. https://www.projectmanagement.com → **Sign up / Log in**. A free account is enough. Accept the terms yourself.
