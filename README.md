@@ -10,6 +10,9 @@ Files:
 - [`knowledge-base-eligibility.md`](knowledge-base-eligibility.md): Wikipedia, Wikidata and other knowledge bases
 - [`research-log.md`](research-log.md): search findings and same-name disambiguation
 - [`content-ideas.md`](content-ideas.md): future content drawn from your existing videos
+- [`CLAUDE.md`](CLAUDE.md): **Project Manager Land Content Pipeline**. Say "run the content pipeline" to start it.
+- [`processed-videos.md`](processed-videos.md): ledger of processed videos, releases and DOIs
+- [`expansion-round-3.md`](expansion-round-3.md): podcasts, journalist queries, communities
 
 ---
 
