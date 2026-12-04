@@ -13,6 +13,9 @@ Files:
 - [`CLAUDE.md`](CLAUDE.md): **Project Manager Land Content Pipeline**. Say "run the content pipeline" to start it.
 - [`processed-videos.md`](processed-videos.md): ledger of processed videos, releases and DOIs
 - [`expansion-round-3.md`](expansion-round-3.md): podcasts, journalist queries, communities
+- [`content-ledger.md`](content-ledger.md): **every post, article, comment, repo and URL** across LinkedIn, GitHub, Medium and Reddit
+- [`batches/`](batches/): content batches awaiting approval or published
+- Skill: [`.claude/skills/project-manager-land-organic-growth`](.claude/skills/project-manager-land-organic-growth/SKILL.md). Say "run organic growth".
 
 ---
 

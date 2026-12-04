@@ -4,6 +4,8 @@ This private repository is the control center for Samin Salehi's professional co
 
 When the user says **"run the content pipeline"** (or similar), run the workflow below for every unprocessed video, without asking for the instructions again.
 
+**Organic growth (LinkedIn, GitHub, Medium, Reddit):** when the user says "run organic growth", "prepare the next batch" or "publish the approved batch", use the skill `project-manager-land-organic-growth` (`.claude/skills/project-manager-land-organic-growth/SKILL.md`). It extends this pipeline to the four platforms, adds the approval gate, and keeps `content-ledger.md`. Focus only on those four platforms; the user has no website. Audience: U.S. first, Canada second; write in American English.
+
 ---
 
 ## Author information (use exactly; never embellish)
@@ -22,8 +24,8 @@ When the user says **"run the content pipeline"** (or similar), run the workflow
 Never publish: employer name, certification dates, Procore/INNERGY certifications (unverified), client names, project figures, or anything confidential. Never use the Persian name in published content.
 
 ## Permanent restrictions
-- English is the primary language.
-- **Never modify** the user's YouTube channels (Project Manager Land, Samin Invests) or LinkedIn. Read only.
+- English is the primary language: American English for all new content.
+- **Never modify** the user's YouTube channels (Project Manager Land, Samin Invests) or the LinkedIn **profile**. New LinkedIn posts, articles and comments are allowed once the user approves them, and the user posts them.
 - Samin Invests is a separate brand. Never cross-link it or process its videos.
 - LinkedIn profile `samin-salehi-16a64320` is **not** the user. Ignore it.
 - No websites, no GitHub Pages, no domains. Spend no money; use no paid tiers or trials.
@@ -37,6 +39,7 @@ Never publish: employer name, certification dates, Procore/INNERGY certification
 ## Project Manager Land Content Pipeline
 
 ### Step 1: Find unprocessed videos
+0. Free and fast: `python3 -I .claude/skills/project-manager-land-organic-growth/scripts/fetch_channel_feed.py --new-only processed-videos.md` lists unprocessed videos with descriptions and chapters (no vidIQ credits).
 1. Load the vidIQ tools with ToolSearch (`select:mcp__vidIQ_for_Claude__vidiq_channel_videos,mcp__vidIQ_for_Claude__vidiq_get_videos_by_ids,mcp__vidIQ_for_Claude__vidiq_video_transcript`).
 2. Call `vidiq_channel_videos` for channel `UCYvrKyS3qh8A0xY3yD5rUVA` twice: `videoFormat: "long"` and `videoFormat: "short"`.
 3. Compare the video IDs with `processed-videos.md`. Anything not listed is **unprocessed**. Process them oldest first.

@@ -9,7 +9,12 @@ The content pipeline (see CLAUDE.md) treats any video ID not listed here as unpr
 | Kqo0o0_QQKU | long | 2026-10-31 | PMP Exam Prep: Project Management Essentials | ✅ processed | [guides/02](https://github.com/saminsalehi/project-management-resources/blob/main/guides/02-five-project-management-basics.md), kickoff checklist, guides/04 | not drafted | Full transcript used |
 | LLP_yqnJBss | short | 2026-11-04 | Ever wonder how a project moves from a big idea to a finished result? | ✅ covered | covered by guides/01 | — | No captions. Description quoted in AUTHOR.md. |
 | CcHzclCh-3A | short | 2026-11-05 | Good project management is more than building a schedule. | ✅ covered | covered by guides/02 | — | Captions are music only |
-| ZPpq8Pobk5g | long | 2026-11-23 | Why Most Projects Fail Before They Start (5 Steps to Fix It) | ✅ processed (outline-based) | [guides/03](https://github.com/saminsalehi/project-management-resources/blob/main/guides/03-why-projects-fail-before-they-start.md) | not drafted | No captions; built from chapters. Re-check for a transcript and upgrade the guide if one appears. |
+| ZPpq8Pobk5g | long | 2026-11-23 | 5 Things That Can Make or Break a Project (retitled; was "Why Most Projects Fail Before They Start") | ✅ processed (outline-based) | [guides/03](https://github.com/saminsalehi/project-management-resources/blob/main/guides/03-why-projects-fail-before-they-start.md) | not drafted | No captions; built from chapters. Re-check for a transcript and upgrade the guide if one appears. |
+| 01oTT0_S4Xg | short | 2026-11-25 | 1 PMP Question: What Would You Do First? | 🟡 batch 01 (covered) | covered by guide 05 | — | Description has a broken PMI notice (see skill voice-and-facts) |
+| qIEl_PCczd8 | short | 2026-11-26 | What Does a Project Manager Do? 6 Jobs | ✅ covered | covered by guide 01; backlog #4 | — | |
+| yoGGy9XovPw | short | 2026-11-27 | Why Projects Fail: 3 Things Nobody Did | 🟡 batch 01 | LinkedIn article LI-004 | — | |
+| co35oDTpoIA | long | 2026-11-28 | 9 Rules to Help You Pass the PMP Exam | 🟡 batch 01 (outline-based) | guide 05, checklist, MD-002, LI-002, RD-B | MD-002 drafted | No transcript (vidIQ credits exhausted until 2026-12-19); upgrade the guide when available |
+| aDfEZkTyeNI | long | 2026-12-03 | PMP in 2027: $1,000 Cost vs. $135K Salary—Is It Worth It? | 🟡 batch 01 (outline-based) | guide 06, PMP calculator, MD-001, LI-001, RD-A | MD-001 drafted | Same; salary figure verified against PMI press release |
 
 ## Releases and DOIs
 | Version | Date | Contents | Version DOI | Concept DOI | ORCID work |
