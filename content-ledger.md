@@ -35,6 +35,24 @@ Platforms in scope: **LinkedIn · GitHub · Medium · Reddit** (YouTube is the r
 | RD-C | Reddit | Answer | Coordinator → PM (no link) | — | …/reddit/answer-drafts.md C | approved: user to post | find thread | |
 | RD-D | Reddit | Answer | Risk register template request | Kqo0o0_QQKU | …/reddit/answer-drafts.md D | approved: user to post | find thread | |
 
+## Batch 02 (2026-12-04): awaiting approval
+| ID | Platform | Type | Title / gist | Source video(s) | Draft file | Status | Target date | URL |
+|----|----------|------|--------------|-----------------|------------|--------|-------------|-----|
+| GH-011 | GitHub | Guide 07 | From Estimate to Earned Value: A Worked Example | ZPpq8Pobk5g, yoGGy9XovPw | batches/2026-12-04-batch-02/github/guides/07-… | drafted | on approval | |
+| GH-012 | GitHub | Guide 08 | CAPM vs. PMP: Which First? | ZPpq8Pobk5g, aDfEZkTyeNI | …/github/guides/08-… | drafted | on approval | |
+| GH-013 | GitHub | Excel tool | WBS and Bottom-Up Cost Estimate | yoGGy9XovPw, Kqo0o0_QQKU | …/github/tools/ | drafted | on approval | |
+| GH-014 | GitHub | Excel tool | PMP PDU Tracker | aDfEZkTyeNI | …/github/tools/ | drafted | on approval | |
+| GH-015 | GitHub | Index/glossary | README/tools index, 7 glossary terms, cross-links | — | …/github/batch-02.patch | drafted | on approval | |
+| MD-003 | Medium | Article | What Does a Project Manager Actually Do? 6 Real Jobs | qIEl_PCczd8, Tn8yOIKh4zc | …/medium/03-… | drafted | week 3 | |
+| MD-004 | Medium | Article | Your Project Is Behind. Earned Value Tells You How Much. | ZPpq8Pobk5g | …/medium/04-… | drafted | week 4 | |
+| LI-005 | LinkedIn | Post | PM = leader of a music group, 6 jobs | qIEl_PCczd8 | …/linkedin/posts.md #4 | drafted | week 3 Tue | |
+| LI-006 | LinkedIn | Post | Earned value in 4 lines | ZPpq8Pobk5g | …/linkedin/posts.md #5 | drafted | week 3 Thu | |
+| LI-007 | LinkedIn | Post | CAPM or PMP? | ZPpq8Pobk5g, aDfEZkTyeNI | …/linkedin/posts.md #6 | drafted | week 4 Wed | |
+| RD-E | Reddit | Answer | r/pmp EVM formulas | ZPpq8Pobk5g | …/reddit/answer-drafts.md E | drafted | find thread | |
+| RD-F | Reddit | Answer | r/CAPM CAPM vs. PMP | ZPpq8Pobk5g | …/reddit/answer-drafts.md F | drafted | find thread | |
+| RD-G | Reddit | Answer | r/pmp how PDUs work | aDfEZkTyeNI | …/reddit/answer-drafts.md G | drafted | find thread | |
+| RD-H | Reddit | Answer | r/careerguidance what a PM does | qIEl_PCczd8 | …/reddit/answer-drafts.md H | drafted | find thread | |
+
 ## Link-usage log (anti-spam)
 Every time a YouTube or GitHub link is posted in a community (Reddit, LinkedIn comment), add a row. **Don't post the same video in the same subreddit within 30 days, and keep a 9:1 ratio of no-link to link comments on Reddit.**
 

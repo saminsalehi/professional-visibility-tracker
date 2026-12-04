@@ -1,0 +1,660 @@
+From 786d666f89e78562338d552f510b0081e9f617c2 Mon Sep 17 00:00:00 2001
+From: Samin Salehi <saminsalehi@users.noreply.github.com>
+Date: Fri, 4 Dec 2026 13:09:28 +0000
+Subject: [PATCH] Add guides 07-08, WBS estimate and PDU tracker tools,
+ glossary terms (from videos ZPpq8Pobk5g, yoGGy9XovPw, aDfEZkTyeNI)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01WPTBDkk2CcpUtv4mYo9MUg
+---
+ README.md                                     |   8 ++-
+ glossary.md                                   |  15 ++--
+ guides/02-five-project-management-basics.md   |   2 +
+ .../03-why-projects-fail-before-they-start.md |   2 +
+ guides/06-is-the-pmp-worth-it.md              |   2 +
+ guides/07-from-estimate-to-earned-value.md    |  67 ++++++++++++++++++
+ guides/08-capm-vs-pmp.md                      |  42 +++++++++++
+ tools/README.md                               |   2 +
+ tools/pmp-pdu-tracker.xlsx                    | Bin 0 -> 10388 bytes
+ tools/wbs-and-bottom-up-estimate.xlsx         | Bin 0 -> 11976 bytes
+ 10 files changed, 134 insertions(+), 6 deletions(-)
+ create mode 100644 guides/07-from-estimate-to-earned-value.md
+ create mode 100644 guides/08-capm-vs-pmp.md
+ create mode 100644 tools/pmp-pdu-tracker.xlsx
+ create mode 100644 tools/wbs-and-bottom-up-estimate.xlsx
+
+diff --git a/README.md b/README.md
+index e99872f..fe91e7f 100644
+--- a/README.md
++++ b/README.md
+@@ -21,6 +21,8 @@ The material is adapted from the **[Project Manager Land](https://www.youtube.co
+ | 4 | [Risk vs. Issue vs. Change: A Practical Guide](guides/04-risk-issue-and-change.md) | Guides 1 and 2 |
+ | 5 | [The PMP® Exam Mindset: 9 Rules for Situational Questions](guides/05-pmp-exam-mindset-9-rules.md) | [9 Rules to Help You Pass the PMP Exam](https://www.youtube.com/watch?v=co35oDTpoIA) |
+ | 6 | [Is the PMP® Worth It? A Decision Framework With Real Numbers](guides/06-is-the-pmp-worth-it.md) | [PMP in 2027: $1,000 Cost vs. $135K Salary—Is It Worth It?](https://www.youtube.com/watch?v=aDfEZkTyeNI) |
++| 7 | [From Estimate to Earned Value: A Worked Example](guides/07-from-estimate-to-earned-value.md) | [5 Things That Can Make or Break a Project](https://www.youtube.com/watch?v=ZPpq8Pobk5g) + [Short](https://www.youtube.com/shorts/yoGGy9XovPw) |
++| 8 | [CAPM® vs. PMP®: Which Certification Should You Get First?](guides/08-capm-vs-pmp.md) | [5 Things That Can Make or Break a Project](https://www.youtube.com/watch?v=ZPpq8Pobk5g), [PMP in 2027](https://www.youtube.com/watch?v=aDfEZkTyeNI) |
+ 
+ ### Checklists
+ - [Project Kickoff Checklist](checklists/project-kickoff-checklist.md)
+@@ -33,6 +35,8 @@ The material is adapted from the **[Project Manager Land](https://www.youtube.co
+ - [PMP Cost and Payback Calculator](tools/pmp-cost-and-payback-calculator.xlsx)
+ - [Earned Value Calculator (PV, EV, SPI, CPI, EAC)](tools/earned-value-calculator.xlsx)
+ - [Risk Register with Automatic Scoring and Heat Map](tools/risk-register-with-scoring.xlsx)
++- [WBS and Bottom-Up Cost Estimate](tools/wbs-and-bottom-up-estimate.xlsx)
++- [PMP PDU Tracker (renewal cycle)](tools/pmp-pdu-tracker.xlsx)
+ - How to use them: [tools/README.md](tools/README.md)
+ 
+ ### Templates
+@@ -50,9 +54,9 @@ The material is adapted from the **[Project Manager Land](https://www.youtube.co
+ |-------|---------------------|
+ | [What is Project Management? \| Explained in 7 Minutes](https://www.youtube.com/watch?v=Tn8yOIKh4zc) | Guide 1, Handover and Closeout Checklist |
+ | [PMP Exam Prep: Project Management Essentials](https://www.youtube.com/watch?v=Kqo0o0_QQKU) | Guide 2, Kickoff Checklist, Risk Register |
+-| [5 Things That Can Make or Break a Project](https://www.youtube.com/watch?v=ZPpq8Pobk5g) | Guide 3, Earned Value Calculator |
++| [5 Things That Can Make or Break a Project](https://www.youtube.com/watch?v=ZPpq8Pobk5g) · [Short: 3 Things Nobody Did](https://www.youtube.com/shorts/yoGGy9XovPw) | Guides 3, 7 and 8, Earned Value Calculator, WBS Estimate |
+ | [9 Rules to Help You Pass the PMP Exam](https://www.youtube.com/watch?v=co35oDTpoIA) | Guide 5, PMP Readiness Checklist |
+-| [PMP in 2027: $1,000 Cost vs. $135K Salary—Is It Worth It?](https://www.youtube.com/watch?v=aDfEZkTyeNI) | Guide 6, PMP Cost and Payback Calculator |
++| [PMP in 2027: $1,000 Cost vs. $135K Salary—Is It Worth It?](https://www.youtube.com/watch?v=aDfEZkTyeNI) | Guides 6 and 8, PMP Cost and Payback Calculator, PDU Tracker |
+ 
+ All videos: [Project Manager Land on YouTube](https://www.youtube.com/@ProjectManagerLand)
+ 
+diff --git a/glossary.md b/glossary.md
+index 3d571ea..45be632 100644
+--- a/glossary.md
++++ b/glossary.md
+@@ -8,24 +8,31 @@
+ | **Actual cost (AC)** | What the completed work has actually cost so far |
+ | **Agile** | An adaptive approach that delivers in short cycles and expects requirements to evolve (e.g. Scrum, Kanban) |
+ | **Baseline** | The approved version of the scope, schedule or budget that progress is measured against |
++| **Budget at completion (BAC)** | The total approved budget for the work being measured |
+ | **Change control** | The process for assessing and approving or rejecting changes before they're added |
++| **Contingency reserve** | Budget or time set aside for identified risks, usually controlled by the project manager |
++| **Cost performance index (CPI)** | EV ÷ AC. Below 1.0 means the work is costing more than planned |
+ | **Critical path** | The longest chain of dependent tasks. Delaying any of them delays the finish date. |
+-| **Dependency** | A task that can't start or finish until another task does |
+ | **Deliverable** | A tangible result the project must produce |
++| **Dependency** | A task that can't start or finish until another task does |
+ | **Earned value (EV)** | The budgeted cost of the work actually completed |
++| **Estimate at completion (EAC)** | The forecast total cost of the project, often BAC ÷ CPI |
+ | **Gantt chart** | A bar chart showing tasks on a timeline |
+ | **Issue** | A problem that has already happened and is affecting the project |
+ | **Lessons learned** | What the team would repeat or change, recorded for future projects |
++| **Management reserve** | Budget held by the sponsor for unidentified risks; not part of the baseline |
+ | **Milestone** | A significant point or event in the schedule, with no duration |
+ | **Operations** | Ongoing, repeatable work, as opposed to a temporary project |
++| **PDU (professional development unit)** | About one hour of learning or professional activity; PMP holders need 60 every 3 years |
+ | **Planned value (PV)** | The budgeted cost of the work scheduled to be done by now |
+-| **Project** | A temporary effort to reach a clear result, with a start and a finish |
+ | **Project charter** | The document that authorizes a project and states its goal, sponsor and high-level scope |
++| **Project** | A temporary effort to reach a clear result, with a start and a finish |
+ | **RACI** | A responsibility matrix: Responsible, Accountable, Consulted, Informed |
+-| **Risk** | Something that might happen and would affect the project |
+ | **Risk register** | The list of risks with their likelihood, impact, owner and response |
+-| **Scope** | What the project will (and won't) deliver |
++| **Risk** | Something that might happen and would affect the project |
++| **Schedule performance index (SPI)** | EV ÷ PV. Below 1.0 means less work is done than planned |
+ | **Scope creep** | Uncontrolled growth in scope without matching changes to time or budget |
++| **Scope** | What the project will (and won't) deliver |
+ | **Stakeholder** | Anyone who affects, or is affected by, the project |
+ | **Three-point estimate** | An estimate built from optimistic, most likely and pessimistic durations |
+ | **Triple constraint** | Scope, time and cost are linked. Changing one affects the others. |
+diff --git a/guides/02-five-project-management-basics.md b/guides/02-five-project-management-basics.md
+index a8a1bae..d4ab535 100644
+--- a/guides/02-five-project-management-basics.md
++++ b/guides/02-five-project-management-basics.md
+@@ -91,3 +91,5 @@ More detail: [Risk vs. Issue vs. Change](04-risk-issue-and-change.md)
+ You don't need a complicated system to start. For your next project, write down these five things and talk them through with your team.
+ 
+ *Samin's question to viewers: Which of the five basics feels hardest for you?*
++
++**Next step with the website example:** [From Estimate to Earned Value](07-from-estimate-to-earned-value.md) · [WBS and Bottom-Up Estimate (Excel)](../tools/wbs-and-bottom-up-estimate.xlsx)
+diff --git a/guides/03-why-projects-fail-before-they-start.md b/guides/03-why-projects-fail-before-they-start.md
+index beca8ee..4809109 100644
+--- a/guides/03-why-projects-fail-before-they-start.md
++++ b/guides/03-why-projects-fail-before-they-start.md
+@@ -80,3 +80,5 @@ Always check current eligibility rules with the certifying body.
+ Before the work starts, confirm you have: an agreed goal, a written scope with exclusions, a realistic schedule built from a WBS, named decision-makers, a risk register, and a change process. Use the [Project Kickoff Checklist](../checklists/project-kickoff-checklist.md).
+ 
+ **Try the numbers:** the [Earned Value Calculator](../tools/earned-value-calculator.xlsx) computes schedule and cost variance week by week.
++
++**Go deeper:** [From Estimate to Earned Value: A Worked Example](07-from-estimate-to-earned-value.md) · [CAPM vs. PMP](08-capm-vs-pmp.md)
+diff --git a/guides/06-is-the-pmp-worth-it.md b/guides/06-is-the-pmp-worth-it.md
+index 4303f40..d94a9fd 100644
+--- a/guides/06-is-the-pmp-worth-it.md
++++ b/guides/06-is-the-pmp-worth-it.md
+@@ -64,3 +64,5 @@ Download the **[PMP Cost and Payback Calculator (Excel)](../tools/pmp-cost-and-p
+ **Related:** [The PMP Exam Mindset: 9 Rules](05-pmp-exam-mindset-9-rules.md) · [PMP Application and Exam Readiness Checklist](../checklists/pmp-application-and-exam-readiness-checklist.md) · [Why Projects Fail Before They Start](03-why-projects-fail-before-they-start.md)
+ 
+ *PMP® and CAPM® are registered marks of the Project Management Institute, Inc. This guide is not affiliated with or endorsed by PMI. Educational content, not career or financial advice. Drafted with AI assistance from the Project Manager Land video and reviewed by the author.*
++
++**Not sure you qualify yet?** See [CAPM vs. PMP: Which Certification First?](08-capm-vs-pmp.md)
+diff --git a/guides/07-from-estimate-to-earned-value.md b/guides/07-from-estimate-to-earned-value.md
+new file mode 100644
+index 0000000..c7fc778
+--- /dev/null
++++ b/guides/07-from-estimate-to-earned-value.md
+@@ -0,0 +1,67 @@
++# From Estimate to Earned Value: A Worked Example
++
++*By Samin Salehi, PMP ([ORCID](https://orcid.org/0009-0005-4143-2816)) · Adapted from the Project Manager Land video [5 Things That Can Make or Break a Project](https://www.youtube.com/watch?v=ZPpq8Pobk5g) (chapter "Tracking progress: schedule and cost variance", 8:40) and the Short [Why Projects Fail: 3 Things Nobody Did](https://www.youtube.com/shorts/yoGGy9XovPw) (Nov 2026)*
++
++> **Note:** these notes follow the videos' outline and descriptions. The worked example and explanations are standard project management practice written for this repository, not a transcript.
++
++[![Watch: 5 Things That Can Make or Break a Project](https://img.youtube.com/vi/ZPpq8Pobk5g/hqdefault.jpg)](https://www.youtube.com/watch?v=ZPpq8Pobk5g)
++
++The Short puts it simply: before you start, *add up the cost of each small task*. That bottom-up estimate does two jobs. It tells you what the project should cost, and it becomes the baseline you measure progress against. This guide follows one small project from estimate to earned value, using the same small-business website as [Guide 2](02-five-project-management-basics.md).
++
++---
++
++## Part 1: Build the estimate from the bottom up
++
++1. **Break the work down.** List the deliverables (Planning, Design, Build, Content, Testing & launch), then split each one into work packages small enough to estimate with confidence, usually a few days of work.
++2. **Estimate each work package:** hours × rate, plus materials or licenses.
++3. **Add contingency per package** for the risks you've identified. A package that depends on the client's content gets more than one that doesn't.
++4. **Roll it up** by deliverable and in total.
++5. **Add management reserve** (held by the sponsor for surprises nobody identified).
++
++The [WBS and Bottom-Up Estimate workbook](../tools/wbs-and-bottom-up-estimate.xlsx) does steps 2–5 for you. Its example comes to about **$11,300** with contingency. For easy math below, we'll round the approved budget to **$12,000**.
++
++## Part 2: Turn the estimate into a baseline
++
++Spread the budget over the schedule. For a 10-week project, the plan might say 10% done after week 1, 25% after week 2, 40% after week 4, and so on. That cumulative plan is your **planned value (PV)** curve. The total budget is the **budget at completion (BAC)**.
++
++## Part 3: Measure at week 4
++
++At the end of week 4 you collect three numbers:
++
++| Measure | How you get it | Value |
++|---------|----------------|-------|
++| **PV**: planned value | BAC × planned % complete (40%) | **$4,800** |
++| **EV**: earned value | BAC × actual % complete (30%) | **$3,600** |
++| **AC**: actual cost | What you've actually spent | **$4,200** |
++
++The hardest part is the **actual % complete**. Don't use "how busy we've been." Use the work packages: a package that's finished counts 100%, one that's not started counts 0%, and for one in progress, use a simple rule your team agrees on (for example, 50% once it starts).
++
++## Part 4: Read the indicators
++
++| Indicator | Formula | Result | Meaning |
++|-----------|---------|--------|---------|
++| Schedule variance | SV = EV − PV | **−$1,200** | Behind schedule by $1,200 worth of work |
++| Cost variance | CV = EV − AC | **−$600** | Spent $600 more than the work completed is worth |
++| Schedule performance index | SPI = EV ÷ PV | **0.75** | Getting 75 cents of planned progress per dollar of plan |
++| Cost performance index | CPI = EV ÷ AC | **0.86** | Getting 86 cents of value per dollar spent |
++| Estimate at completion | EAC = BAC ÷ CPI | **$14,000** | Forecast final cost if efficiency stays the same |
++| Estimate to complete | ETC = EAC − AC | **$9,800** | What's still needed from here |
++| Variance at completion | VAC = BAC − EAC | **−$2,000** | Forecast overrun |
++
++## Part 5: Decide what to do
++
++Numbers don't fix projects; decisions do. With SPI 0.75 and CPI 0.86 at week 4:
++- **Find the cause first.** Here, the content work package is behind because the client's photos are late. That was already in the risk register as a known risk.
++- **Choose a response:** use placeholder images so the build can continue, agree on a new content date, or reduce scope (launch with 4 pages and add the 5th later).
++- **Tell the sponsor early,** with the forecast ($14,000) and the options. A forecast overrun reported in week 4 is a decision; one discovered in week 10 is a problem.
++
++*The cause and responses in Part 5 are illustrative, matching the website example used throughout this library.*
++
++---
++
++## Try it
++Open the [Earned Value Calculator](../tools/earned-value-calculator.xlsx), enter BAC = 12,000, then your own planned %, actual % and actual cost for four weeks. Which week did the SPI first drop below 0.95?
++
++**Related:** [Why Projects Fail Before They Start](03-why-projects-fail-before-they-start.md) (section 11) · [The Five Project Management Basics](02-five-project-management-basics.md) · [Risk vs. Issue vs. Change](04-risk-issue-and-change.md) · [WBS and Bottom-Up Estimate](../tools/wbs-and-bottom-up-estimate.xlsx)
++
++*Drafted with AI assistance from Project Manager Land videos and reviewed by the author.*
+diff --git a/guides/08-capm-vs-pmp.md b/guides/08-capm-vs-pmp.md
+new file mode 100644
+index 0000000..f09cd8f
+--- /dev/null
++++ b/guides/08-capm-vs-pmp.md
+@@ -0,0 +1,42 @@
++# CAPM® vs. PMP®: Which Certification Should You Get First?
++
++*By Samin Salehi, PMP ([ORCID](https://orcid.org/0009-0005-4143-2816)) · Adapted from the Project Manager Land videos [5 Things That Can Make or Break a Project](https://www.youtube.com/watch?v=ZPpq8Pobk5g) (chapter "Which PM certification to get", 9:05) and [PMP in 2027: Is It Worth It?](https://www.youtube.com/watch?v=aDfEZkTyeNI) (2026)*
++
++> **Note:** the requirements below were checked against PMI's published pages in December 2026. PMI updates them, so confirm on [pmi.org](https://www.pmi.org) before you apply.
++
++[![Watch: PMP in 2027: Is It Worth It?](https://img.youtube.com/vi/aDfEZkTyeNI/hqdefault.jpg)](https://www.youtube.com/watch?v=aDfEZkTyeNI)
++
++Both certifications come from the Project Management Institute (PMI), and both test the same body of ideas. The difference is **who they're for**: the CAPM is for people starting out, and the PMP is for people who already lead projects.
++
++---
++
++## Side by side
++
++| | CAPM® (Certified Associate in Project Management) | PMP® (Project Management Professional) |
++|---|---|---|
++| **For** | Students, career changers, project coordinators, team members | People who have led and directed projects |
++| **Experience required** | None | 36 months with a bachelor's degree, 48 months with an associate's degree, or 60 months with a high school diploma, all leading projects. PMI materials from 2026 describe a **10-year** window for that experience (older pages say 8); check the current handbook |
++| **Education required** | Secondary degree + **23 hours** of project management education | **35 hours** of project management education (an active CAPM also satisfies this) |
++| **Exam** | 150 questions, 3 hours | About 180 questions, 4 hours. The updated exam launched **July 9, 2026**, weighted People 33%, Process 41%, Business Environment 26% |
++| **Renewal** | 15 PDUs every 3 years | 60 PDUs every 3 years (track them with the [PDU Tracker](../tools/pmp-pdu-tracker.xlsx)) |
++
++## Which one first? Use your experience, not your ambition
++
++- **Fewer than 3 years leading projects → CAPM** (or neither yet). It proves you know the vocabulary and framework, it gets you through résumé filters for coordinator roles, and it counts toward the PMP's 35-hour education requirement later.
++- **3+ years leading projects with a bachelor's degree → go straight to the PMP.** The CAPM would be an extra step you don't need.
++- **In between?** Start documenting your project experience now: dates, your role, what you led. When you hit the threshold, the PMP application is mostly done.
++
++## What "leading projects" means on the application
++PMI wants experience *leading and directing* project work, not just being on the team. Describe what you were responsible for: planning, coordinating people, tracking progress, managing risks and changes. Overlapping projects count only once for the same months.
++
++## Don't forget the alternative
++If your career is mainly in Agile teams, the PMI-ACP® or a Scrum certification may fit better. [Guide 3](03-why-projects-fail-before-they-start.md#12-which-certification) has a short comparison.
++
++---
++
++## Try it
++Write down every project you've worked on in the last 10 years: start month, end month, and one sentence about what you **led**. Add up the non-overlapping months. Are you over 36 (or 48, or 60)?
++
++**Related:** [Is the PMP Worth It?](06-is-the-pmp-worth-it.md) · [The PMP Exam Mindset: 9 Rules](05-pmp-exam-mindset-9-rules.md) · [PMP Application and Exam Readiness Checklist](../checklists/pmp-application-and-exam-readiness-checklist.md)
++
++*Sources: PMI PMP and CAPM certification pages, PMI "What's new in the updated PMP exam" page and PMI blog (2026). PMP®, CAPM® and PMI-ACP® are registered marks of the Project Management Institute, Inc. Not affiliated with PMI. Drafted with AI assistance from Project Manager Land videos and reviewed by the author.*
+diff --git a/tools/README.md b/tools/README.md
+index cacec9e..72c2242 100644
+--- a/tools/README.md
++++ b/tools/README.md
+@@ -9,6 +9,8 @@ Free Excel workbooks. Yellow cells with blue text are inputs; green cells are ca
+ | [PMP Cost and Payback Calculator](pmp-cost-and-payback-calculator.xlsx) | Totals PMP costs (exam, training, study time, renewal) and estimates payback months and 3-year net benefit | [Guide 6](../guides/06-is-the-pmp-worth-it.md) | [PMP in 2027: Is It Worth It?](https://www.youtube.com/watch?v=aDfEZkTyeNI) |
+ | [Earned Value Calculator](earned-value-calculator.xlsx) | Weekly PV, EV, AC, SV, CV, SPI, CPI, EAC and ETC, with red flags below 0.95 | [Guide 3](../guides/03-why-projects-fail-before-they-start.md) | [5 Things That Can Make or Break a Project](https://www.youtube.com/watch?v=ZPpq8Pobk5g) |
+ | [Risk Register with Scoring](risk-register-with-scoring.xlsx) | Likelihood × impact scoring, High/Medium/Low rating, drop-down responses and a heat map summary | [Guide 4](../guides/04-risk-issue-and-change.md) | [PMP Exam Prep: Project Management Essentials](https://www.youtube.com/watch?v=Kqo0o0_QQKU) |
++| [WBS and Bottom-Up Estimate](wbs-and-bottom-up-estimate.xlsx) | Work packages → hours × rate + materials, per-row contingency, roll-up by deliverable, management reserve | [Guide 7](../guides/07-from-estimate-to-earned-value.md) | [Short: 3 Things Nobody Did](https://www.youtube.com/shorts/yoGGy9XovPw) |
++| [PMP PDU Tracker](pmp-pdu-tracker.xlsx) | Logs PDUs and checks PMI's renewal rules (60 total, 35 Education with 8 per Talent Triangle area, max 25 Giving Back) | [Guide 8](../guides/08-capm-vs-pmp.md) | [PMP in 2027: Is It Worth It?](https://www.youtube.com/watch?v=aDfEZkTyeNI) |
+ 
+ Prefer plain text? The [CSV risk register](../templates/risk-register.csv) is still available.
+ 
+diff --git a/tools/pmp-pdu-tracker.xlsx b/tools/pmp-pdu-tracker.xlsx
+new file mode 100644
+index 0000000000000000000000000000000000000000..687d911ecb316add1a77848226e03c7e322fac22
+GIT binary patch
+literal 10388
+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
+Yr63La*fsx|+@nGO9}|5Xnx9wy3-KJG+yDRo
+
+literal 0
+HcmV?d00001
+
+diff --git a/tools/wbs-and-bottom-up-estimate.xlsx b/tools/wbs-and-bottom-up-estimate.xlsx
+new file mode 100644
+index 0000000000000000000000000000000000000000..826edaf620dccec342f0009bffa251d19bcc4d9b
+GIT binary patch
+literal 11976
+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
+b`(JC6iaac+ff>AyM}e>b?dfId!QcK5im8iZ
+
+literal 0
+HcmV?d00001
+
+-- 
+2.43.0
+
