@@ -1,5 +1,7 @@
 # Batch 01: Review and Approve (December 4, 2026)
 
+**Status: APPROVED 2026-12-04. GitHub published (commit dcd6297).**
+
 **Source videos:** [9 Rules to Help You Pass the PMP Exam](https://www.youtube.com/watch?v=co35oDTpoIA) (Nov 28) · [PMP in 2027: Is It Worth It?](https://www.youtube.com/watch?v=aDfEZkTyeNI) (Dec 3) · Shorts 01oTT0_S4Xg, qIEl_PCczd8, yoGGy9XovPw
 **Built from:** the video descriptions and chapters. Transcripts weren't available (vidIQ credits ran out; they refill Dec 19). Please skim each piece and confirm it matches what you said in the videos.
 
